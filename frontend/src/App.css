@@ -1,0 +1,64 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  font-family: Inter, system-ui, Arial, sans-serif;
+}
+
+.panel {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fff;
+}
+
+.stack {
+  display: grid;
+  gap: 8px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+input,
+textarea,
+button {
+  padding: 8px;
+  border: 1px solid #cfcfcf;
+  border-radius: 6px;
+}
+
+.candidate-btn {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 6px;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}

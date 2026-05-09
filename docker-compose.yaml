@@ -1,0 +1,44 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: candidate-scoring-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DYNAMODB_ENDPOINT_URL: ${DYNAMODB_ENDPOINT_URL:-http://db:8000}
+      DYNAMODB_TABLE_NAME: ${DYNAMODB_TABLE_NAME:-candidate_scoring}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-local}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-local}
+    restart: unless-stopped
+    depends_on:
+      - db
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: candidate-scoring-frontend
+    ports:
+      - "5173:5173"
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  db:
+    image: amazon/dynamodb-local:latest
+    container_name: candidate-scoring-db
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./dynamodb:/data
+    restart: unless-stopped
